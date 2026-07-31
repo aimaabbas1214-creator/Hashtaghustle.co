@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derma Shine — Case Study — Hashtag Hustle</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#FF5C77; --yellow:#FFD23F; --grape:#7B2FF7; --mint:#00E5A0;
+    --ink:#14121A; --cream:#FFF8ED; --white:#FFFFFF;
+    --font-display:'Fredoka', sans-serif; --font-body:'Space Grotesk', sans-serif; --font-mono:'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--cream); color:var(--ink); font-family:var(--font-body);}
+  a{color:inherit;}
+  .page{max-width:960px; margin:0 auto; padding:50px 28px 120px;}
+  section{padding:64px 0; border-bottom:3px solid var(--ink);}
+  section:last-child{border-bottom:none;}
+  .label{font-family:var(--font-mono); font-size:13px; color:var(--grape); margin-bottom:10px;}
+  .label::before{content:'#';}
+  h1{font-family:var(--font-display); font-weight:700; font-size:clamp(34px,5.6vw,58px); letter-spacing:-1.5px; line-height:1.05;}
+  h2{font-family:var(--font-display); font-weight:600; font-size:clamp(26px,3.6vw,36px); letter-spacing:-1px; margin-bottom:14px;}
+  p.desc{font-size:16px; color:#3a3540; max-width:600px; line-height:1.6; margin-bottom:10px;}
+  :focus-visible{outline:3px solid var(--grape); outline-offset:3px;}
+
+  /* top bar */
+  .topbar{display:flex; align-items:center; gap:12px; padding-bottom:36px;}
+  .logo-hash{
+    width:34px; height:34px; border-radius:9px; background:var(--grape); color:var(--white);
+    display:flex; align-items:center; justify-content:center; font-size:20px; border:2.5px solid var(--ink); transform:rotate(-8deg);
+    font-family:var(--font-display); font-weight:700; flex-shrink:0;
+  }
+  .topbar .word{font-family:var(--font-display); font-weight:700; font-size:19px;}
+  .topbar .tag{font-family:var(--font-mono); font-size:12px; color:#6a6470; margin-left:auto;}
+
+  /* hero */
+  .hero{padding-top:10px;}
+  .hero-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:28px; align-items:end; margin-top:26px;}
+  .hero-sub{font-size:16px; color:#3a3540; max-width:480px; line-height:1.6;}
+  .stat-card{
+    border:3px solid var(--ink); border-radius:20px; background:var(--grape); color:var(--white);
+    padding:30px 26px; transform:rotate(2deg); position:relative;
+  }
+  .stat-card .num{font-family:var(--font-display); font-weight:700; font-size:clamp(30px,4.2vw,44px); letter-spacing:-1px; line-height:1;}
+  .stat-card .cap{font-family:var(--font-mono); font-size:12.5px; margin-top:10px; opacity:.9;}
+
+  /* overview / objective */
+  .obj-list{list-style:none; margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .obj-list li{
+    border:2.5px solid var(--ink); border-radius:14px; background:var(--white); padding:16px 18px;
+    font-size:14.5px; display:flex; gap:10px; align-items:flex-start;
+  }
+  .obj-list li::before{content:'#'; font-family:var(--font-mono); color:var(--grape); font-weight:700;}
+
+  /* approach cards */
+  .approach-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:18px; margin-top:32px;}
+  .approach-card{border:2.5px solid var(--ink); border-radius:16px; padding:22px; background:var(--white);}
+  .approach-card .tag{font-family:var(--font-mono); font-size:11.5px; color:var(--grape); margin-bottom:10px;}
+  .approach-card h4{font-family:var(--font-display); font-weight:600; font-size:17px; margin-bottom:10px;}
+  .approach-card ul{list-style:none; font-size:13.5px; color:#4a4550; line-height:1.7;}
+  .approach-card ul li::before{content:'→ '; color:var(--coral); font-weight:700;}
+
+  /* results banner */
+  .results-banner{
+    border:3px solid var(--ink); border-radius:20px; background:var(--ink); color:var(--cream);
+    padding:40px 34px; margin-top:30px; display:flex; flex-wrap:wrap; gap:30px; align-items:center; justify-content:space-between;
+  }
+  .results-banner .big{font-family:var(--font-display); font-weight:700; font-size:clamp(36px,5vw,52px); letter-spacing:-1.5px;}
+  .results-banner .big span{color:var(--mint);}
+  .results-banner .note{font-family:var(--font-mono); font-size:12.5px; max-width:280px; color:#d8d4dd; line-height:1.6;}
+
+  /* takeaways */
+  .takeaway-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:30px;}
+  .takeaway-tile{border:2.5px solid var(--ink); border-radius:14px; padding:20px; background:var(--white);}
+  .takeaway-tile .chip{
+    font-family:var(--font-mono); font-size:12px; color:var(--white); background:var(--coral);
+    display:inline-block; padding:4px 10px; border-radius:8px; margin-bottom:12px; border:2px solid var(--ink);
+  }
+  .takeaway-tile p{font-size:14px; color:#3a3540; line-height:1.55;}
+
+  /* metrics to tag */
+  .chip-cloud{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
+  .metric-chip{
+    font-family:var(--font-mono); font-size:12.5px; color:var(--ink); background:var(--yellow);
+    padding:8px 14px; border-radius:20px; border:2.5px solid var(--ink);
+  }
+
+  footer{text-align:center; font-family:var(--font-mono); font-size:12px; color:#8a8590; padding:40px 0 0;}
+
+  @media (max-width:720px){
+    .hero-grid{grid-template-columns:1fr;}
+    .obj-list{grid-template-columns:1fr;}
+    .approach-grid{grid-template-columns:1fr;}
+    .takeaway-grid{grid-template-columns:1fr;}
+    .results-banner{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <a href="index.html" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;">
+      <div class="logo-hash">#</div>
+      <div class="word">Hashtag Hustle</div>
+    </a>
+    <div class="tag"><a href="case-studies.html" style="text-decoration:none; color:inherit;">← all case studies</a> · 2026</div>
+  </div>
+
+  <section class="hero">
+    <div class="label">clientwork</div>
+    <h1>Derma Shine went from zero followers to PKR 1.5M+ in sales — before building a store.</h1>
+    <div class="hero-grid">
+      <p class="hero-sub desc">No storefront, no warehouse of inventory bets — just Instagram, straight talk with real customers, and a brand people actually wanted to tag their friends in.</p>
+      <div class="stat-card">
+        <div class="num">PKR 1.5M+</div>
+        <div class="cap">GENERATED IN THE FIRST 10 DAYS OF POSTING · ZERO ECOMMERCE INFRASTRUCTURE</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">overview</div>
+    <h2>Validate first, build later.</h2>
+    <p class="desc">Derma Shine launched as a social-first beauty brand with one job: prove people wanted it before a single rupee went into e-commerce infrastructure.</p>
+    <ul class="obj-list">
+      <li>Build brand awareness from zero</li>
+      <li>Create customer trust</li>
+      <li>Validate product-market fit</li>
+      <li>Generate real sales, no store required</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="label">approach</div>
+    <h2>Three moves, one feed.</h2>
+    <div class="approach-grid">
+      <div class="approach-card">
+        <div class="tag">01 · POSITIONING</div>
+        <h4>Brand positioning</h4>
+        <ul>
+          <li>Clear product communication</li>
+          <li>Customer-focused messaging</li>
+          <li>Trust-building content</li>
+        </ul>
+      </div>
+      <div class="approach-card">
+        <div class="tag">02 · CHANNEL</div>
+        <h4>Social commerce strategy</h4>
+        <ul>
+          <li>Content marketing</li>
+          <li>Product storytelling</li>
+          <li>Community engagement</li>
+          <li>Direct customer conversion</li>
+        </ul>
+      </div>
+      <div class="approach-card">
+        <div class="tag">03 · LISTENING</div>
+        <h4>Customer validation</h4>
+        <ul>
+          <li>Buying motivations</li>
+          <li>Questions and objections</li>
+          <li>Product preferences</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">results</div>
+    <h2>The number that mattered.</h2>
+    <div class="results-banner">
+      <div class="big">PKR 1.5M+ <span>/ first 10 days posting</span></div>
+      <div class="note">Key win: demand validated before scaling any infrastructure. The market answered before the store even existed — and before the first 10 days of content were even up.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">takeaways</div>
+    <h2>What this proves.</h2>
+    <div class="takeaway-grid">
+      <div class="takeaway-tile">
+        <span class="chip">#validateFirst</span>
+        <p>Start with customer validation, not unnecessary complexity.</p>
+      </div>
+      <div class="takeaway-tile">
+        <span class="chip">#goWhereTheyAre</span>
+        <p>A brand can begin anywhere customers already spend their attention.</p>
+      </div>
+      <div class="takeaway-tile">
+        <span class="chip">#techFollowsDemand</span>
+        <p>Technology should support demand — not replace it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">next up</div>
+    <h2>Tag these in for round two.</h2>
+    <p class="desc">The story gets even more screenshotted with a few more receipts on the board:</p>
+    <div class="chip-cloud">
+      <span class="metric-chip">#FOLLOWERSATLAUNCH</span>
+      <span class="metric-chip">#REACH</span>
+      <span class="metric-chip">#ENGAGEMENTRATE</span>
+      <span class="metric-chip">#CONTENTFREQUENCY</span>
+      <span class="metric-chip">#ORDERS</span>
+      <span class="metric-chip">#AVGORDERVALUE</span>
+      <span class="metric-chip">#REPEATCUSTOMERS</span>
+      <span class="metric-chip">#CONVERSIONRATE</span>
+    </div>
+  </section>
+
+  <footer>Hashtag Hustle — Client Work: Derma Shine — Brand Guidelines v1.0</footer>
+</div>
+</body>
+</html>
